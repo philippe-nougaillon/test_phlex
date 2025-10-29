@@ -7,10 +7,12 @@ module Components
     end
 
     def view_template
-      div(class: "shadow p-4") {
-        h1(class: "text-xl") { @article.name }
-        p { "from Article component" }
-      }
+      cache(@article) do
+        div(class: "shadow p-4") {
+          h1(class: "text-xl") { @article.name }
+          p { "from Article component" }
+        }
+      end
     end
   end
 end

@@ -6,10 +6,12 @@ class Views::Articles::Index < Phlex::HTML
   end
 
   def view_template
+    Components::Navbar()
     @articles.each do |article|
-      render Components::Article.new(article:)
-      # idem mais avec Kit
-      Article(article:)
+      # Syntax de base
+      # render Components::Article.new(article:)
+      # Syntax simplifiée avec Kit
+      Components::Article(article:)
     end
   end
 end
